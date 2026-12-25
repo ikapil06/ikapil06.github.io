@@ -7,6 +7,9 @@
 <meta name="description" content="Kapil Kumar is a data scientist in New Delhi working on NLP, retrieval and forecasting.">
 <meta property="og:title" content="Kapil Kumar, Data Scientist">
 <meta property="og:description" content="NLP, retrieval and forecasting projects, with measured results.">
+<meta property="og:image" content="https://ikapil06.github.io/images/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16294d">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ikapil06.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316294d'/><path d='M9 7v18M23 7 10 17l13 8' stroke='%23ffd84d' stroke-width='4' fill='none'/></svg>">
@@ -14,10 +17,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top wrap">
+<header>
+<div class="top wrap">
   <a class="name" href="#main">Kapil Kumar</a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
@@ -25,18 +30,38 @@
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+</div>
 </header>
 
 <main id="main">
-<section class="hero wrap">
-  <h1>I build language tools that <mark>show their sources</mark>.</h1>
-  <p class="lead">I'm a data scientist in New Delhi. I work on NLP, document search and forecasting, mostly for healthcare and marketing teams.</p>
-  <p class="actions">
-    <a class="button" href="mailto:ikapilkumar06@gmail.com">Email me</a>
-    <a href="https://github.com/ikapil06">GitHub</a>
-    <a href="https://www.linkedin.com/in/kapil-kumar0601/">LinkedIn</a>
-    <a href="https://kaggle.com/ikapil06">Kaggle</a>
-  </p>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>I build language tools that <mark>show their sources</mark></h1>
+      <p class="lead" data-title="About Kapil" data-k="who about location based live city">I'm a data scientist in New Delhi. I work on NLP, document search and forecasting, mostly for healthcare and marketing teams.</p>
+      <p class="actions">
+        <a class="button" href="mailto:ikapilkumar06@gmail.com">Email me</a>
+        <a href="https://github.com/ikapil06">GitHub</a>
+        <a href="https://www.linkedin.com/in/kapil-kumar0601/">LinkedIn</a>
+        <a href="https://kaggle.com/ikapil06">Kaggle</a>
+      </p>
+    </div>
+    <div class="ask" id="ask" hidden>
+      <h2>Ask this page about me</h2>
+      <form>
+        <label class="sr" for="q">Your question</label>
+        <input id="q" type="text" autocomplete="off" maxlength="200" placeholder="Has Kapil worked in healthcare?">
+        <button type="submit">Ask</button>
+      </form>
+      <div class="chips" aria-label="Example questions">
+        <button type="button">Has Kapil worked in healthcare?</button>
+        <button type="button">Can Kapil do forecasting?</button>
+        <button type="button">Can Kapil cook?</button>
+      </div>
+      <div id="answer" aria-live="polite"></div>
+      <p class="how">A small BM25 search running in your browser. It only quotes this page, and says so when it finds nothing.</p>
+    </div>
+  </div>
 </section>
 
 <section id="work" class="wrap">
@@ -46,51 +71,108 @@
     <div class="copy">
       <h3>Healthcare knowledge assistant</h3>
       <p>Answers questions from two medical textbooks, 5,915 pages in total, by quoting the relevant sentences with book, chapter and page. Messages that describe an emergency get a fixed safety reply instead.</p>
-      <p><mark>The right passage was in the top five for all 14 test questions</mark>, and all 4 unrelated questions were refused. I wrote the test questions myself, so expect lower scores in real use.</p>
+      <p>The right passage was in the top five for all 14 test questions, and all 4 unrelated questions were refused. I wrote the test questions myself, so expect lower scores in real use.</p>
       <p class="tools">Python, BM25, TF-IDF with SVD, Streamlit</p>
-      <p><a href="https://github.com/ikapil06/Healthcare_Knowledge_Assistant">View the code</a></p>
+      <p class="code"><a href="https://github.com/ikapil06/Healthcare_Knowledge_Assistant">View the code</a></p>
     </div>
-    <img src="images/healthcare.webp" width="1200" height="672" alt="The assistant answering “How does warfarin work?” with numbered citations.">
+    <div class="demo" data-label="Pick a message to see the recorded reply">
+      <div class="panel" data-q="How is bacterial meningitis diagnosed?">
+        <blockquote>CSF polymerase chain reaction (PCR) tests are not as useful in the diagnosis of bacterial meningitis as they are in the diagnosis of viral CNS infections.</blockquote>
+        <p class="cite">Harrison's 15th ed., p. 4780, Ch. 372</p>
+        <blockquote>When the clinical presentation is suggestive of bacterial meningitis, blood cultures should be immediately obtained and empirical antimicrobial therapy initiated without delay.</blockquote>
+        <p class="cite">Harrison's 15th ed., p. 4779, Ch. 372</p>
+        <p class="note">Two of the four quotes it returned. The textbook is from 2001. For reference only, not medical advice.</p>
+      </div>
+      <div class="panel" data-q="I have chest pain and my arm is numb">
+        <p class="big">This could be an emergency. Call your local emergency number now (112 in India) or go to the nearest emergency department. This tool only looks up textbooks and cannot assess anyone.</p>
+        <p class="note">A fixed rule sends this reply. No textbook search runs.</p>
+      </div>
+    </div>
   </article>
 
   <article class="project">
     <div class="copy">
       <h3>Wavelet features for oil prices</h3>
       <p>Tests whether wavelet features help predict the direction of Brent crude, using 39 years of daily prices and walk-forward validation.</p>
-      <p>Smoothing the whole price series first is a common shortcut that leaks future prices into the past. <mark>With the leak, AUC is 0.745. Without it, 0.514.</mark> The project measures that gap and includes a test that catches it.</p>
+      <p>Smoothing the whole price series first is a common shortcut that leaks future prices into the past. With the leak, the model looks excellent. Without it, the result is close to a coin flip.</p>
       <p class="tools">Python, wavelets, gradient boosting, purged validation</p>
-      <p><a href="https://github.com/ikapil06/wavelet-timeseries-ml">View the code</a></p>
+      <p class="code"><a href="https://github.com/ikapil06/wavelet-timeseries-ml">View the code</a></p>
     </div>
-    <img src="images/wavelet.webp" width="1080" height="1097" alt="Brent crude log price split by wavelets into a long-term trend and faster detail bands.">
+    <div>
+      <div class="demo leak" id="leak" hidden>
+        <p class="demo-label">Drag through 2020 and switch the smoothing</p>
+        <div class="chips">
+          <button type="button" data-mode="leaky" aria-pressed="true">Smooth everything first</button>
+          <button type="button" data-mode="causal" aria-pressed="false">Use past prices only</button>
+        </div>
+        <svg id="price" viewBox="0 0 600 270" role="img" aria-label="Brent crude price in dollars, January to June 2020, with a smoothed line up to the selected day"></svg>
+        <label class="sr" for="day">Selected day</label>
+        <input id="day" type="range">
+        <p id="leak-text" aria-live="polite"></p>
+        <div class="auc"><span>Model AUC</span><div class="track"><div id="auc-bar"></div></div><strong id="auc-num"></strong></div>
+        <p class="note">AUC runs here from 0.5, a coin flip, to 1.0, perfect. The chart uses a 21-day average to show the idea. The AUC scores come from the project, which smooths with wavelets.</p>
+      </div>
+      <noscript><img src="images/wavelet.webp" width="1080" height="1097" alt="Brent crude log price split by wavelets into a long-term trend and faster detail bands."></noscript>
+    </div>
   </article>
 
   <article class="project">
     <div class="copy">
       <h3>Factory data query agent</h3>
       <p>Turns a plain English question about motor sensor data into SQL, runs it safely, and shows the query beside the answer so it can be checked.</p>
-      <p><mark>It got 8 of 10 fresh questions right</mark> and all 26 used in development. It blocked all 6 unsafe SQL statements it was tested with.</p>
+      <p>It got 8 of 10 fresh questions right and all 26 used in development. It blocked all 6 unsafe SQL statements it was tested with.</p>
       <p class="tools">Python, SQL, Streamlit</p>
     </div>
-    <img src="images/factory.webp" width="974" height="854" alt="The agent's generated SQL and a chart of average coolant temperature by session.">
+    <div class="demo" data-label="Pick a question to see the recorded answer">
+      <div class="panel" data-q="Show the coolant temperature trend for the last 10 sessions">
+        <pre><code>SELECT profile_id, AVG(coolant) AS avg_coolant, MIN(coolant) AS min_coolant, MAX(coolant) AS max_coolant FROM sensor WHERE profile_id IN (SELECT DISTINCT profile_id FROM sensor WHERE NOT profile_id IS NULL ORDER BY profile_id DESC LIMIT 10) GROUP BY profile_id ORDER BY profile_id LIMIT 500</code></pre>
+        <p class="big">Average coolant outlet temperature runs from 45.2 °C (session 70) to 62.6 °C (session 69).</p>
+        <svg id="coolant" viewBox="0 0 600 200" role="img" aria-label="Average coolant temperature for the last 10 sessions, between 45 and 63 degrees"></svg>
+        <p class="note" id="coolant-text">Average for each session, with the lowest to highest range shaded.</p>
+      </div>
+      <div class="panel" data-q="What was the average motor temperature when speed exceeded 3000 rpm?">
+        <pre><code>SELECT AVG(pm) AS avg_pm FROM sensor WHERE motor_speed > 3000 LIMIT 500</code></pre>
+        <p class="big">Average permanent magnet temperature: 70.45 °C.</p>
+        <p class="note">It also states its assumption: “Motor temperature” is read as the permanent magnet temperature.</p>
+      </div>
+      <div class="panel" data-q="Find sessions where the permanent magnet temperature was above 150°C">
+        <pre><code>SELECT profile_id, COUNT(*) AS readings, MAX(pm) AS max_pm, MIN(pm) AS min_pm FROM sensor WHERE pm > 150 AND NOT profile_id IS NULL GROUP BY profile_id ORDER BY readings DESC LIMIT 500</code></pre>
+        <p class="big">No readings match. The highest permanent magnet temperature in the data is 113.6 °C.</p>
+      </div>
+    </div>
   </article>
 </section>
 
-<section class="wrap">
+<section class="wrap" id="more">
   <h2>More projects</h2>
-  <p class="intro">The first five are from the same generative AI capstone series as the healthcare assistant and the factory agent.</p>
+  <p class="intro">All but the delivery project belong to the same generative AI capstone series as the healthcare assistant and the factory agent.</p>
+  <div class="chips filter" hidden>
+    <button type="button" data-type="" aria-pressed="true">All</button>
+    <button type="button" data-type="search" aria-pressed="false">Document assistants</button>
+    <button type="button" data-type="tuned" aria-pressed="false">Fine-tuned models</button>
+    <button type="button" data-type="sentiment" aria-pressed="false">Sentiment and prediction</button>
+  </div>
   <ul class="list">
-    <li><h3>Product review sentiment</h3><p>Sorts reviews into positive, negative and neutral, and finds what customers complain about. 93% accuracy on 33,029 unseen reviews, against 79% for always guessing positive.</p></li>
-    <li><h3>Telecom incident triage</h3><p>A small language model fine-tuned with LoRA on a 2-core CPU. It named the right incident type in 87% of 54 synthetic reports.</p></li>
-    <li><h3>SEBI circular assistant</h3><p>A fine-tuned model for questions on Indian securities rules, with tools that track policy changes and compliance risks.</p></li>
-    <li><h3>Vehicle maintenance assistant</h3><p>Four agents answer workshop questions from a fault diagnosis manual and give the page for every answer.</p></li>
-    <li><h3>Network security chat</h3><p>Answers from security guides, checks router settings and reads firewall logs. It found all 3 attacks planted in a synthetic log, with no false alarms.</p></li>
-    <li><h3><a href="https://github.com/ikapil06/Delivery-duration">Delivery time prediction</a></h3><p>Predicts how long a food delivery will take by modelling preparation time first, then adding the drive.</p></li>
+    <li data-type="sentiment"><h3>Product review sentiment</h3><p>Sorts reviews into positive, negative and neutral, and finds what customers complain about. 93% accuracy on 33,029 unseen reviews, against 79% for always guessing positive.</p></li>
+    <li data-type="tuned"><h3>Telecom incident triage</h3><p>A small language model fine-tuned with LoRA on a 2-core CPU. It named the right incident type in 87% of 54 synthetic reports.</p></li>
+    <li data-type="search"><h3>Vehicle maintenance assistant</h3><p>Four agents answer workshop questions from a fault diagnosis manual and give the page for every answer.</p></li>
+    <li data-type="search"><h3>Network security chat</h3><p>Answers from security guides, checks router settings and reads firewall logs. It found all 3 attacks planted in a synthetic log, with no false alarms.</p></li>
+    <li data-type="tuned"><h3>SEBI circular assistant</h3><p>A fine-tuned model for questions on Indian securities rules, with tools that track policy changes and compliance risks.</p></li>
+    <li data-type="search"><h3>Banking chat assistant</h3><p>One agent explains spending from a bank statement and another answers questions on SBI charges. It refused all 3 test requests about other people's accounts.</p></li>
+    <li data-type="sentiment"><h3><a href="https://github.com/ikapil06/Delivery-duration">Delivery time prediction</a></h3><p>Predicts how long a food delivery will take by modelling preparation time first, then adding the drive.</p></li>
+    <li data-type="tuned"><h3>Automotive rules model</h3><p>A small model fine-tuned on emission rules, inspection criteria and quality standards.</p></li>
+    <li data-type="search"><h3>Safety procedure assistant</h3><p>Answers from operating procedures with the section and page, builds pre-work checklists and keeps an audit log.</p></li>
+    <li data-type="sentiment"><h3>Financial news sentiment</h3><p>Scores the tone of company news and tests its link with the next day's price move. The demo uses synthetic prices.</p></li>
+    <li data-type="search"><h3>Product and policy assistant</h3><p>Answers questions on products, returns and warranties. It read all 100 products from a PDF catalogue with no empty fields.</p></li>
+    <li data-type="search"><h3>Government finance rules assistant</h3><p>Finds the right clause in India's General Financial Rules and builds a risk register.</p></li>
+    <li data-type="tuned"><h3>Medical question model</h3><p>An experiment in fine-tuning on doctor and patient conversations, with safety rules around it. Gains were small, and it is not for real medical advice.</p></li>
+    <li data-type="search"><h3>Threat intelligence assistant</h3><p>Summarises telecom security threats, compares attack surfaces and writes short briefings.</p></li>
   </ul>
 </section>
 
 <section id="experience" class="wrap">
   <h2>Experience</h2>
-  <div class="job">
+  <div class="job" data-k="job work experience career company employer role now current currently present">
     <p class="when">Oct 2024 to present</p>
     <div>
       <h3>Data Analyst, Infigonia</h3>
@@ -102,7 +184,7 @@
       </ul>
     </div>
   </div>
-  <div class="job">
+  <div class="job" data-k="job work experience career company employer role">
     <p class="when">Feb 2024 to Oct 2024</p>
     <div>
       <h3>Associate Business Analyst, Zen Data Shastra</h3>
@@ -113,7 +195,7 @@
       </ul>
     </div>
   </div>
-  <div class="job">
+  <div class="job" data-k="job work experience career company employer role">
     <p class="when">Feb 2023 to Jan 2024</p>
     <div>
       <h3>Data Science Intern, Next Hikes</h3>
@@ -123,7 +205,7 @@
       </ul>
     </div>
   </div>
-  <div class="job">
+  <div class="job" data-k="education degree study university college qualification master">
     <p class="when">2021 to 2023</p>
     <div>
       <h3>M.Sc. Computer Science (Data Analytics)</h3>
@@ -134,7 +216,7 @@
 
 <section id="skills" class="wrap">
   <h2>Skills</h2>
-  <dl>
+  <dl data-k="skill tool technology know use">
     <div><dt>Language and retrieval</dt><dd>RAG, LangChain, FAISS, OpenAI API, LoRA fine-tuning, spaCy, NLTK</dd></div>
     <div><dt>Machine learning</dt><dd>scikit-learn, TensorFlow, Prophet, time series forecasting</dd></div>
     <div><dt>Data and reporting</dt><dd>Python, SQL, pandas, NumPy, Power BI, Excel</dd></div>
@@ -147,7 +229,7 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Have a data or document problem? Write to me.</h2>
-    <p><a class="mail" href="mailto:ikapilkumar06@gmail.com">ikapilkumar06@gmail.com</a></p>
+    <p data-title="Contact" data-k="contact email reach hire available touch"><a class="mail" href="mailto:ikapilkumar06@gmail.com">ikapilkumar06@gmail.com</a></p>
     <p class="social"><a href="https://github.com/ikapil06">GitHub</a> <a href="https://www.linkedin.com/in/kapil-kumar0601/">LinkedIn</a> <a href="https://kaggle.com/ikapil06">Kaggle</a> <a href="https://x.com/data_kapil">X</a></p>
   </div>
 </footer>
