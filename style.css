@@ -54,6 +54,7 @@ h1 { font-size: clamp(2.6rem, 5.6vw, 4.4rem); font-weight: 800; letter-spacing: 
 h1 mark { color: var(--teal); padding: 0 .1em; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 55% / 100% 84%; animation: sweep .9s .25s cubic-bezier(.2, .7, .2, 1) backwards; }
 @keyframes sweep { from { background-size: 0 84%; color: #fff; } }
 .lead { font-size: 1.25rem; line-height: 1.5; color: #cadbdb; max-width: 34rem; margin-top: 1.5rem; }
+.open { max-width: 34rem; margin-top: 1.25rem; padding-left: .9rem; border-left: 4px solid var(--mark); font-size: 1.1rem; font-weight: 700; line-height: 1.45; }
 .actions { display: flex; flex-wrap: wrap; gap: .9rem 1.5rem; align-items: center; margin-top: 2rem; }
 
 .ask { background: var(--panel); color: var(--ink); border-radius: 8px; padding: clamp(1.25rem, 3vw, 2rem); }

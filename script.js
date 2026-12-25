@@ -23,7 +23,7 @@ const stem = w => {
 const words = t => (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w)).map(stem);
 
 const units = [];
-$$('.lead, .copy p:not(.code), .list li p, .job li, .job div > p, dl > div, [data-title="Contact"]').forEach(el => {
+$$('.lead, .open, .copy p:not(.code), .list li p, .job li, .job div > p, dl > div, [data-title="Contact"]').forEach(el => {
   const box = el.closest('.copy, .list li, .job, dl > div');
   const title = el.dataset.title || (box && $('h3, dt', box).textContent) || '';
   const extra = el.closest('[data-k]')?.dataset.k || '';
