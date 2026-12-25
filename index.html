@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapil Kumar, Data Scientist</title>
+<meta name="description" content="Kapil Kumar is a data scientist in New Delhi working on NLP, retrieval and forecasting.">
+<meta property="og:title" content="Kapil Kumar, Data Scientist">
+<meta property="og:description" content="NLP, retrieval and forecasting projects, with measured results.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ikapil06.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316294d'/><path d='M9 7v18M23 7 10 17l13 8' stroke='%23ffd84d' stroke-width='4' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="#main">Kapil Kumar</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <h1>I build language tools that <mark>show their sources</mark>.</h1>
+  <p class="lead">I'm a data scientist in New Delhi. I work on NLP, document search and forecasting, mostly for healthcare and marketing teams.</p>
+  <p class="actions">
+    <a class="button" href="mailto:ikapilkumar06@gmail.com">Email me</a>
+    <a href="https://github.com/ikapil06">GitHub</a>
+    <a href="https://www.linkedin.com/in/kapil-kumar0601/">LinkedIn</a>
+    <a href="https://kaggle.com/ikapil06">Kaggle</a>
+  </p>
+</section>
+
+<section id="work" class="wrap">
+  <h2>Selected work</h2>
+
+  <article class="project">
+    <div class="copy">
+      <h3>Healthcare knowledge assistant</h3>
+      <p>Answers questions from two medical textbooks, 5,915 pages in total, by quoting the relevant sentences with book, chapter and page. Messages that describe an emergency get a fixed safety reply instead.</p>
+      <p><mark>The right passage was in the top five for all 14 test questions</mark>, and all 4 unrelated questions were refused. I wrote the test questions myself, so expect lower scores in real use.</p>
+      <p class="tools">Python, BM25, TF-IDF with SVD, Streamlit</p>
+      <p><a href="https://github.com/ikapil06/Healthcare_Knowledge_Assistant">View the code</a></p>
+    </div>
+    <img src="images/healthcare.webp" width="1200" height="672" alt="The assistant answering “How does warfarin work?” with numbered citations.">
+  </article>
+
+  <article class="project">
+    <div class="copy">
+      <h3>Wavelet features for oil prices</h3>
+      <p>Tests whether wavelet features help predict the direction of Brent crude, using 39 years of daily prices and walk-forward validation.</p>
+      <p>Smoothing the whole price series first is a common shortcut that leaks future prices into the past. <mark>With the leak, AUC is 0.745. Without it, 0.514.</mark> The project measures that gap and includes a test that catches it.</p>
+      <p class="tools">Python, wavelets, gradient boosting, purged validation</p>
+      <p><a href="https://github.com/ikapil06/wavelet-timeseries-ml">View the code</a></p>
+    </div>
+    <img src="images/wavelet.webp" width="1080" height="1097" alt="Brent crude log price split by wavelets into a long-term trend and faster detail bands.">
+  </article>
+
+  <article class="project">
+    <div class="copy">
+      <h3>Factory data query agent</h3>
+      <p>Turns a plain English question about motor sensor data into SQL, runs it safely, and shows the query beside the answer so it can be checked.</p>
+      <p><mark>It got 8 of 10 fresh questions right</mark> and all 26 used in development. It blocked all 6 unsafe SQL statements it was tested with.</p>
+      <p class="tools">Python, SQL, Streamlit</p>
+    </div>
+    <img src="images/factory.webp" width="974" height="854" alt="The agent's generated SQL and a chart of average coolant temperature by session.">
+  </article>
+</section>
+
+<section class="wrap">
+  <h2>More projects</h2>
+  <p class="intro">The first five are from the same generative AI capstone series as the healthcare assistant and the factory agent.</p>
+  <ul class="list">
+    <li><h3>Product review sentiment</h3><p>Sorts reviews into positive, negative and neutral, and finds what customers complain about. 93% accuracy on 33,029 unseen reviews, against 79% for always guessing positive.</p></li>
+    <li><h3>Telecom incident triage</h3><p>A small language model fine-tuned with LoRA on a 2-core CPU. It named the right incident type in 87% of 54 synthetic reports.</p></li>
+    <li><h3>SEBI circular assistant</h3><p>A fine-tuned model for questions on Indian securities rules, with tools that track policy changes and compliance risks.</p></li>
+    <li><h3>Vehicle maintenance assistant</h3><p>Four agents answer workshop questions from a fault diagnosis manual and give the page for every answer.</p></li>
+    <li><h3>Network security chat</h3><p>Answers from security guides, checks router settings and reads firewall logs. It found all 3 attacks planted in a synthetic log, with no false alarms.</p></li>
+    <li><h3><a href="https://github.com/ikapil06/Delivery-duration">Delivery time prediction</a></h3><p>Predicts how long a food delivery will take by modelling preparation time first, then adding the drive.</p></li>
+  </ul>
+</section>
+
+<section id="experience" class="wrap">
+  <h2>Experience</h2>
+  <div class="job">
+    <p class="when">Oct 2024 to present</p>
+    <div>
+      <h3>Data Analyst, Infigonia</h3>
+      <ul>
+        <li>Built and deployed a sentiment analysis system for large-scale customer feedback. It guided campaign changes that contributed to a 45% increase in client revenue.</li>
+        <li>Built a question-answering app for healthcare insurance documents with GPT-4o, OpenAI embeddings and FAISS.</li>
+        <li>Automated twice-monthly pharmaceutical reports and dashboards, cutting manual effort by 80%.</li>
+        <li>Designed a Power BI dashboard of digital marketing costs and returns for a Fortune 500 company.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job">
+    <p class="when">Feb 2024 to Oct 2024</p>
+    <div>
+      <h3>Associate Business Analyst, Zen Data Shastra</h3>
+      <ul>
+        <li>Automated 80% of the work behind annual executive reports for several clients.</li>
+        <li>Built 52-week demand forecasts with Prophet to support planning and reduce inventory risk.</li>
+        <li>Developed a chatbot that extracts and classifies invoice data with a language model.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job">
+    <p class="when">Feb 2023 to Jan 2024</p>
+    <div>
+      <h3>Data Science Intern, Next Hikes</h3>
+      <ul>
+        <li>Built LSTM models for sales forecasting.</li>
+        <li>Built data pipelines and dashboards that showed trends and anomalies to business teams.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job">
+    <p class="when">2021 to 2023</p>
+    <div>
+      <h3>M.Sc. Computer Science (Data Analytics)</h3>
+      <p>Kerala University of Digital Sciences, Innovation and Technology</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <h2>Skills</h2>
+  <dl>
+    <div><dt>Language and retrieval</dt><dd>RAG, LangChain, FAISS, OpenAI API, LoRA fine-tuning, spaCy, NLTK</dd></div>
+    <div><dt>Machine learning</dt><dd>scikit-learn, TensorFlow, Prophet, time series forecasting</dd></div>
+    <div><dt>Data and reporting</dt><dd>Python, SQL, pandas, NumPy, Power BI, Excel</dd></div>
+    <div><dt>Deployment</dt><dd>Streamlit, Flask, AWS (EC2, S3)</dd></div>
+    <div><dt>Certificates and awards</dt><dd>HackerRank SQL and Python, machine learning hackathon winner</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Have a data or document problem? Write to me.</h2>
+    <p><a class="mail" href="mailto:ikapilkumar06@gmail.com">ikapilkumar06@gmail.com</a></p>
+    <p class="social"><a href="https://github.com/ikapil06">GitHub</a> <a href="https://www.linkedin.com/in/kapil-kumar0601/">LinkedIn</a> <a href="https://kaggle.com/ikapil06">Kaggle</a> <a href="https://x.com/data_kapil">X</a></p>
+  </div>
+</footer>
+</body>
+</html>
